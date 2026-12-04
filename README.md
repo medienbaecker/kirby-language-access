@@ -8,7 +8,7 @@ Controls which languages are visible on the frontend and who can edit them in th
 composer require medienbaecker/kirby-language-access
 ```
 
-Or download and place in `site/plugins/kirby-language-access`.
+Or download and place in `site/plugins/language-access`.
 
 ## Setup
 

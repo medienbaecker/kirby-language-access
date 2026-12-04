@@ -2,7 +2,7 @@
 	"name": "medienbaecker/kirby-language-access",
 	"description": "Control public language visibility and restrict translators to assigned languages",
 	"type": "kirby-plugin",
-	"version": "1.2.0",
+	"version": "1.2.1",
 	"license": "MIT",
 	"authors": [
 		{
@@ -27,5 +27,8 @@
 			".gitignore",
 			"composer.lock"
 		]
+	},
+	"extra": {
+		"installer-name": "language-access"
 	}
 }

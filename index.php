@@ -7,7 +7,7 @@ use Medienbaecker\LanguageAccess\LanguageAccessGuard;
 
 require __DIR__ . '/src/LanguageAccessGuard.php';
 require __DIR__ . '/src/LanguageAccessDetect.php';
-require __DIR__ . '/src/LanguageAccessPagePermissions.php';
+require __DIR__ . '/src/LanguageAccessPageGuards.php';
 require __DIR__ . '/src/LanguageAccessPage.php';
 
 Kirby::plugin('medienbaecker/language-access', [
@@ -136,7 +136,8 @@ Kirby::plugin('medienbaecker/language-access', [
 	'hooks' => (function () {
 		$writeActions = ['update', 'changeTitle', 'changeSlug', 'changeName'];
 		$filter = fn($event) => in_array($event->action(), $writeActions)
-			? LanguageAccessGuard::enforce() : null;
+			? LanguageAccessGuard::enforce($event->argument('language') ?? $event->argument('languageCode'))
+			: null;
 
 		return [
 			'page.*:before'          => $filter,

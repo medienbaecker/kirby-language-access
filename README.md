@@ -10,6 +10,8 @@ composer require medienbaecker/kirby-language-access
 
 Or download and place in `site/plugins/language-access`.
 
+Version 6 requires Kirby 6. For Kirby 5, use version 1.x: `composer require medienbaecker/kirby-language-access:^1.0`.
+
 ## Setup
 
 ### 1. Enable languages
@@ -68,9 +70,7 @@ Opt-in: the plugin can take over Kirby's built-in language detection and restric
 
 ```php
 return [
-    'languages' => [
-        'detect' => false, // let the plugin handle this
-    ],
+    'languages' => true, // keep Kirby's languages.detect off, the plugin detects instead
     'medienbaecker.language-access.languages' => ['de', 'en'],
     'medienbaecker.language-access.detect'    => true,
     'medienbaecker.language-access.fallback'  => 'en',

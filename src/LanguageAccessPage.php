@@ -6,8 +6,8 @@ use Kirby\Cms\Page;
 
 class LanguageAccessPage extends Page
 {
-	public function permissions(): LanguageAccessPagePermissions
+	public function guards(): LanguageAccessPageGuards
 	{
-		return new LanguageAccessPagePermissions($this);
+		return LanguageAccessPageGuards::for($this);
 	}
 }
